@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kodou に参加する</title>
+<style>
+  body { margin:0; font-family:-apple-system,"Hiragino Sans",sans-serif; background:#0b0b12; color:#f5f2ea; text-align:center; padding:40px 20px; }
+  .heart { font-size:56px; }
+  h1 { font-size:24px; margin:12px 0 4px; }
+  p { color:#b9b4a6; font-size:15px; line-height:1.7; }
+  .code { font-size:42px; font-weight:800; letter-spacing:10px; margin:22px 0 6px; color:#fff; }
+  .label { font-size:13px; color:#b9b4a6; }
+  a.btn { display:block; max-width:320px; margin:18px auto 0; padding:15px; border-radius:14px; background:#e5484d; color:#fff; font-size:17px; font-weight:700; text-decoration:none; }
+  a.store { display:block; max-width:320px; margin:12px auto 0; padding:15px; border-radius:14px; background:#23232e; color:#f5f2ea; font-size:16px; font-weight:600; text-decoration:none; border:1px solid #3a3a48; }
+  .note { margin-top:26px; font-size:13px; }
+</style>
+</head>
+<body>
+  <div class="heart">❤️</div>
+  <h1>Kodou（コドウ）</h1>
+  <p>知り合い同士で、鼓動だけをそっと共有するアプリです。<br>招待が届いています。</p>
+  <div class="code" id="code">------</div>
+  <div class="label" id="codeLabel">招待コード</div>
+  <a class="btn" id="openApp" href="#">アプリで開く</a>
+  <a class="store" href="https://apps.apple.com/app/id6849412038">App Storeでダウンロード</a>
+  <p class="note">アプリを持っている方は「アプリで開く」を押してください。<br>うまく開かないときは、アプリの中で上の6桁コードを入力してください。</p>
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var room = q.get('r'), invite = q.get('i');
+    var code = room || invite || '';
+    var kind = room ? 'r' : 'i';
+    if (/^[0-9]{6}$/.test(code)) {
+      document.getElementById('code').textContent = code;
+      document.getElementById('codeLabel').textContent = room ? '部屋のコード' : '友だち招待コード';
+      document.getElementById('openApp').href = 'kodou://join?' + kind + '=' + code;
+    } else {
+      document.getElementById('openApp').style.display = 'none';
+    }
+  })();
+</script>
+</body>
+</html>
