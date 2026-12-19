@@ -1,0 +1,11 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "WUJ8A4GGXD.com.smiyashita.Kodou",
+        "paths": ["/kodou/*"]
+      }
+    ]
+  }
+}
